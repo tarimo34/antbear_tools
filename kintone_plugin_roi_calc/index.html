@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kintone機能拡張 かんたんコスパ診断 | プラグイン費用対効果を無料シミュレーション</title>
+  <meta name="description" content="kintoneプラグインの費用対効果を約1分で無料診断。データ送信なし・ブラウザ内計算で安心。帳票・ワークフロー・一括更新など、プラグイン導入のコスト削減効果をかんたんシミュレーション。">
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="canonical" href="https://tools.antbear-creates.jp/kintone-roi-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="kintone機能拡張 かんたんコスパ診断 | 無料シミュレーション">
+  <meta property="og:description" content="kintoneプラグインの費用対効果を約1分で無料診断。データ送信なし・ブラウザ内で安心計算。">
+  <meta property="og:url" content="https://tools.antbear-creates.jp/kintone-roi-calc/">
+  <meta property="og:site_name" content="アントベアクリエイツ">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://tools.antbear-creates.jp/kintone-roi-calc/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="kintone機能拡張 かんたんコスパ診断 | 無料シミュレーション">
+  <meta name="twitter:description" content="kintoneプラグインの費用対効果を約1分で無料診断。">
+  <meta name="twitter:image" content="https://tools.antbear-creates.jp/kintone-roi-calc/ogp.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"kintone機能拡張 かんたんコスパ診断","url":"https://tools.antbear-creates.jp/kintone-roi-calc/","description":"kintoneプラグインの費用対効果を約1分で無料診断。ブラウザ内で完結、データ送信なし。","applicationCategory":"BusinessApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"creator":{"@type":"Organization","name":"アントベアクリエイツ合同会社"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"計算結果はどの程度正確ですか？","acceptedAnswer":{"@type":"Answer","text":"入力された前提条件に基づく概算です。実際の効果は運用状況により変動しますが、導入検討の目安として十分活用いただけます。"}},{"@type":"Question","name":"入力したデータはサーバーに送信されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。すべての計算はお使いのブラウザ内で実行されます。入力データが外部に送信・保存されることはありません。"}},{"@type":"Question","name":"どんなプラグインでも診断できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。プラグイン名・費用・削減時間を入力するだけで、あらゆるkintoneプラグインの費用対効果を診断できます。"}},{"@type":"Question","name":"結果をチームに共有できますか？","acceptedAnswer":{"@type":"Answer","text":"PDF・CSV・TXT・Markdownの4形式でダウンロードできます。さらにAI用プロンプトとしてコピーし、上申書やメール文面の自動作成にも活用可能です。"}},{"@type":"Question","name":"年額課金プラグインの回収期間はどう計算していますか？","acceptedAnswer":{"@type":"Answer","text":"年額費用は月割り（÷12）で按分して試算しています。実際の支払タイミングが年一括の場合、キャッシュフロー上の回収時期は異なることがあります。"}}]}
+  </script>
+  <!-- Google Analytics — 測定IDを書き換えて使用 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G5X6LPNY9P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-G5X6LPNY9P');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <!-- メインコンテンツ -->
+    <main class="main">
+
+      <div class="card">
+        <!-- ヒーローバナー -->
+        <header class="card__header">
+          <div class="card__hero">
+            <img src="images/hero.png" alt="かんたんコスパ診断 — kintoneプラグインの費用対効果をすぐ計算" width="1400" height="600">
+          </div>
+        </header>
+
+        <!-- これは何？ -->
+        <section class="step-section">
+          <h2 class="step-section__title"><span class="step-section__bar"></span>これは何？</h2>
+          <p class="step-section__desc">kintoneのプラグインや連携サービスの費用と削減できる作業時間を入力するだけで、費用対効果をかんたんにシミュレーションできます。</p>
+        </section>
+
+        <!-- 免責事項 -->
+        <section class="step-section" id="disclaimerSection">
+          <div class="disclaimer-compact">
+            <div class="disclaimer-compact__icon">&#8505;</div>
+            <div class="disclaimer-compact__body">
+              <p class="disclaimer-compact__text">本シミュレーションは入力値に基づく概算であり、導入効果を保証するものではありません。</p>
+              <details class="disclaimer-compact__details">
+                <summary class="disclaimer-compact__toggle">実行前にお読みください</summary>
+                <ul class="disclaimer-compact__full">
+                  <li>本ツールの計算結果は、入力された前提条件（平均時給、稼働日数、削減時間等）に基づく概算値です。</li>
+                  <li>実際の導入効果は、業務内容や運用状況により異なる場合があります。</li>
+                  <li>本結果は導入効果や成果を保証するものではありません。</li>
+                  <li>投資判断および最終的な意思決定は、貴社の責任において行ってください。</li>
+                  <li>本ツールの利用により生じた直接的・間接的損害について、当社は一切の責任を負いません。</li>
+                  <li>年額課金のプラグインは月割り（÷12）で按分して試算しています。実際のキャッシュフローとは異なる場合があります。</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 1 -->
+        <section class="step-section" id="step1Section">
+          <h2 class="step-section__title"><span class="step-section__bar"></span>共通設定 <span class="required-badge">必須</span></h2>
+          <p class="step-section__desc">kintoneで作業をする方の平均時給、会社の月あたりの稼働日数、効果を比較したい期間を入力してください。初期値のままでもおおまかな診断が可能です。</p>
+          <div class="form-grid form-grid--common">
+            <div class="form-group">
+              <label for="hourlyRate">平均時給 <button type="button" class="help-tip" aria-label="平均時給のヘルプ" data-tooltip="従業員1人あたりの時間単価です。月給÷月間労働時間（例: 月給40万÷160時間=2,500円）で算出できます。">?</button></label>
+              <div class="input-unit"><input type="number" id="hourlyRate" value="2500" min="0" step="100"><span>円</span></div>
+            </div>
+            <div class="form-group">
+              <label for="workDays">稼働日数（月） <button type="button" class="help-tip" aria-label="稼働日数のヘルプ" data-tooltip="1ヶ月あたりの稼働日数です。一般的な企業は20日前後です。">?</button></label>
+              <div class="input-unit"><input type="number" id="workDays" value="20" min="1" max="31"><span>日</span></div>
+            </div>
+            <div class="form-group">
+              <label for="period">比較期間</label>
+              <select id="period">
+                <option value="1">1年</option>
+                <option value="3" selected>3年</option>
+                <option value="5">5年</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step-section" id="step2Section">
+          <h2 class="step-section__title"><span class="step-section__bar"></span>プラグイン/連携サービス明細</h2>
+          <p class="step-section__desc">導入を検討しているプラグインや連携サービスを追加してください。名前・費用・削減できる作業時間を入力すると、費用対効果を自動で計算します。</p>
+
+          <div id="itemList"></div>
+
+          <button type="button" class="btn btn--add-primary" id="addItemBtn">＋ プラグイン/サービスを追加する</button>
+
+          <div class="zero-state" id="zeroState">
+            <p class="zero-state__text">まだ項目が追加されていません</p>
+            <p class="zero-state__sub">上のボタンから診断したいプラグインやサービスを追加してください。</p>
+            <div class="zero-state__actions">
+              <div class="preset-bar" id="presetBar">
+                <button type="button" class="btn btn--sample" data-preset="standard">サンプルデータで試してみる</button>
+              </div>
+            </div>
+          </div>
+
+          <datalist id="pluginCategories">
+            <option value="kintone帳票プラグイン">
+            <option value="kintoneワークフロープラグイン">
+            <option value="kintone一括更新プラグイン">
+            <option value="kintoneカレンダープラグイン">
+            <option value="kintoneルックアッププラグイン">
+            <option value="kintoneデータ連携プラグイン">
+            <option value="kintone自動採番プラグイン">
+            <option value="kintone条件分岐プラグイン">
+            <option value="kintoneメール送信プラグイン">
+            <option value="kintoneガントチャートプラグイン">
+            <option value="kintone日報プラグイン">
+            <option value="kintone入力制御プラグイン">
+          </datalist>
+        </section>
+
+        <!-- 説明モード（UIは結果画面タブに統合。内部ロジック用に非表示で残す） -->
+        <div class="mode-area" id="modeTabs" style="display:none;">
+          <nav class="mode-tabs" role="tablist" aria-label="説明モード切替">
+            <button type="button" class="mode-tab is-active" data-mode="simple" role="tab" aria-selected="true" id="tab-simple">現場向け</button>
+            <button type="button" class="mode-tab" data-mode="detail" role="tab" aria-selected="false" id="tab-detail">決裁者向け</button>
+          </nav>
+          <p class="mode-description" id="modeDescription" role="status"></p>
+        </div>
+
+        <!-- 計算ボタン -->
+        <div class="action-bar">
+          <button type="button" class="btn btn--calc" id="calcBtn">診断結果を見る</button>
+          <p class="privacy-note">※ データはブラウザ内で処理され、外部送信・個人情報の取得は一切ありません。<br>※ 診断の実行をもって<a href="#disclaimerSection" class="privacy-note__link">免責事項</a>に同意したものとみなします。</p>
+        </div>
+      </div><!-- /.card -->
+
+      <!-- 結果エリア -->
+      <div id="resultArea" class="result-area" style="display:none;">
+        <div class="card">
+          <div class="result-hero" aria-live="polite">
+            <img src="images/logo.png" alt="" class="result-hero__avatar" width="56" height="56">
+            <div class="result-hero__text">
+              <div class="result-hero__title">診断結果が出ました！</div>
+              <div class="result-hero__sub">入力内容をもとに費用対効果を計算しました。</div>
+            </div>
+          </div>
+
+          <!-- 結果タブ切替 -->
+          <div class="result-toggle" id="resultTabs" role="tablist" aria-label="結果ビュー切替">
+            <button type="button" class="result-toggle__btn is-active" data-view="staff" role="tab" aria-selected="true" id="resultTab-staff">現場向け</button>
+            <button type="button" class="result-toggle__btn" data-view="exec" role="tab" aria-selected="false" id="resultTab-exec">決裁者向け</button>
+            <span class="result-toggle__slider"></span>
+          </div>
+
+          <!-- 現場向けビュー -->
+          <div class="result-view" id="resultViewStaff" role="tabpanel" aria-labelledby="resultTab-staff">
+            <h2 class="step-section__title"><span class="step-section__bar"></span><span id="staffResultTitle">診断結果</span></h2>
+            <p class="result-note">※ 試算であり、実際の削減効果を保証するものではありません。</p>
+            <div class="kpi-cards" id="staffKpiCards"></div>
+            <div class="opportunity-loss" id="staffOpportunityLoss"></div>
+            <div class="accordion" id="staffFormulaAccordion">
+              <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="staffFormulaPanel">計算式の詳細</button>
+              <div class="accordion__panel" id="staffFormulaPanel" role="region"></div>
+            </div>
+            <div class="accordion" id="staffSwitchAccordion">
+              <button type="button" class="accordion__trigger accordion__trigger--link" data-switch-view="exec">決裁者向けの数字を見る →</button>
+            </div>
+            <section class="step-section step-section--table">
+              <h3 class="step-section__title"><span class="step-section__bar"></span>項目ごとの内訳</h3>
+              <div class="table-wrap" id="staffTableWrap">
+                <div class="scroll-hint" id="staffScrollHint" aria-hidden="true">&larr; スクロールできます &rarr;</div>
+                <table class="detail-table" id="staffDetailTable"><thead id="staffDetailThead"></thead><tbody></tbody></table>
+              </div>
+            </section>
+          </div>
+
+          <!-- 決裁者向けビュー -->
+          <div class="result-view" id="resultViewExec" role="tabpanel" aria-labelledby="resultTab-exec" style="display:none;">
+            <h2 class="step-section__title"><span class="step-section__bar"></span><span id="execResultTitle">診断結果</span></h2>
+            <p class="result-note">※ 試算であり、実際の削減効果を保証するものではありません。</p>
+            <div class="kpi-cards" id="execKpiCards"></div>
+            <div class="opportunity-loss" id="execOpportunityLoss"></div>
+            <div class="accordion" id="execBasisAccordion">
+              <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="execBasisPanel">計算の根拠</button>
+              <div class="accordion__panel" id="execBasisPanel" role="region"></div>
+            </div>
+            <div class="accordion" id="execCostAccordion">
+              <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="execCostPanel">費用（プラグイン費用内訳）</button>
+              <div class="accordion__panel" id="execCostPanel" role="region"></div>
+            </div>
+            <div class="accordion" id="execSimAccordion">
+              <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="execSimPanel">回収シミュレーション</button>
+              <div class="accordion__panel" id="execSimPanel" role="region"></div>
+            </div>
+            <section class="step-section step-section--table">
+              <h3 class="step-section__title"><span class="step-section__bar"></span>項目ごとの内訳</h3>
+              <div class="table-wrap" id="execTableWrap">
+                <div class="scroll-hint" id="execScrollHint" aria-hidden="true">&larr; スクロールできます &rarr;</div>
+                <table class="detail-table" id="execDetailTable"><thead id="execDetailThead"></thead><tbody></tbody></table>
+              </div>
+            </section>
+          </div>
+
+          <section class="step-section">
+            <h2 class="step-section__title"><span class="step-section__bar"></span>グラフで見る</h2>
+            <div class="chart-grid">
+              <div class="chart-box"><h3 class="chart-box__title">累積の削減見込額と導入費用</h3><canvas id="lineChart"></canvas></div>
+              <div class="chart-box"><h3 class="chart-box__title">項目ごとの費用</h3><canvas id="barChart"></canvas></div>
+            </div>
+          </section>
+
+          <section class="step-section download-section">
+            <h2 class="step-section__title"><span class="step-section__bar"></span>検討用データをダウンロード</h2>
+            <p class="download-mode-note" id="downloadModeNote"></p>
+            <div class="download-buttons">
+              <button type="button" class="btn btn--dl btn--pdf" id="pdfBtn">PDF<small>レポート</small></button>
+              <button type="button" class="btn btn--dl btn--csv" id="csvBtn">CSV<small>試算データ</small></button>
+              <button type="button" class="btn btn--dl btn--txt" id="txtBtn">TXT<small>上申用メモ</small></button>
+              <button type="button" class="btn btn--dl btn--md" id="mdBtn">MD<small>Markdown</small></button>
+              <button type="button" class="btn btn--dl btn--ai" id="aiPromptBtn">AI用<small>プロンプトコピー</small></button>
+            </div>
+            <p class="privacy-note privacy-note--inline">※ ダウンロードデータはブラウザ内で生成されます。</p>
+          </section>
+
+          <section class="step-section section--cta" id="ctaSection">
+            <h2 class="step-section__title"><span class="step-section__bar"></span>kintoneプラグイン/関連サービスの選定にお悩みですか？</h2>
+            <p class="cta-block__desc">アントベアクリエイツは、kintoneの業務改善を支援するサイボウズオフィシャルパートナーです。</p>
+            <div class="cta-block__buttons">
+              <a href="https://antbear-creates.jp/contact/" class="btn btn--cta-secondary" target="_blank" rel="noopener">無料相談する</a>
+            </div>
+            <div class="share-buttons">
+              <span class="share-buttons__label">サイトを紹介:</span>
+              <button type="button" class="btn btn--share" id="shareX" aria-label="Xでシェア">X</button>
+              <button type="button" class="btn btn--share" id="shareFB" aria-label="Facebookでシェア">FB</button>
+              <button type="button" class="btn btn--share" id="shareURL" aria-label="URLをコピー">URL</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- FAQ -->
+        <div class="card">
+          <section class="step-section" id="faqSection">
+            <h2 class="step-section__title"><span class="step-section__bar"></span>よくある質問</h2>
+            <details class="faq-item"><summary class="faq-item__q">計算結果はどの程度正確ですか？</summary><div class="faq-item__a"><p>入力された前提条件（平均時給・稼働日数・削減時間等）に基づく概算です。実際の効果は運用状況により変動しますが、導入検討の目安として十分にご活用いただけます。</p></div></details>
+            <details class="faq-item"><summary class="faq-item__q">入力したデータはサーバーに送信されますか？</summary><div class="faq-item__a"><p>いいえ。すべての計算はお使いのブラウザ内で実行されます。入力データが外部に送信・保存されることは一切ありません。</p></div></details>
+            <details class="faq-item"><summary class="faq-item__q">どんなプラグインでも診断できますか？</summary><div class="faq-item__a"><p>はい。プラグイン名・費用・削減時間を入力するだけで、あらゆるkintoneプラグインの費用対効果を診断できます。</p></div></details>
+            <details class="faq-item"><summary class="faq-item__q">結果をチームや上司に共有するには？</summary><div class="faq-item__a"><p>PDF・CSV・TXT・Markdownの4形式でダウンロード可能です。AI用プロンプトコピー機能で上申書の自動作成にも活用できます。</p></div></details>
+            <details class="faq-item"><summary class="faq-item__q">年額課金プラグインの回収期間はどう計算していますか？</summary><div class="faq-item__a"><p>年額費用は月割り（÷12）で按分して試算しています。実際の支払タイミングが年一括の場合、キャッシュフロー上の回収時期は異なることがあります。</p></div></details>
+          </section>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>&copy; アントベアクリエイツ合同会社</p>
+        <p>※ 本ツールの計算結果は入力値に基づく概算です。実際の効果は運用状況により変動します。</p>
+        <p>version 1.0 20260228</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- モーダル -->
+  <div class="modal" id="itemDetailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content"><button type="button" class="modal__close" aria-label="閉じる">&times;</button><div class="modal__body" id="itemDetailBody"></div></div>
+  </div>
+  <div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content modal__content--wide"><button type="button" class="modal__close" aria-label="閉じる">&times;</button><div class="modal__body">
+      <h3 id="guideModalTitle">プラグインカテゴリ別 削減時間の目安</h3>
+      <p class="guide-modal__desc">以下はカテゴリごとの一般的な目安です。入力の参考にしてください。</p>
+      <table class="guide-table"><thead><tr><th>カテゴリ</th><th>主な用途</th><th>1回の削減時間</th><th>1日の発生回数</th></tr></thead>
+      <tbody>
+        <tr><td>帳票出力</td><td>見積書・請求書の作成</td><td>3〜5分</td><td>10〜30回</td></tr>
+        <tr><td>ワークフロー</td><td>申請・承認の回覧</td><td>5〜10分</td><td>5〜15回</td></tr>
+        <tr><td>一括更新</td><td>ステータス・日付の一括変更</td><td>3〜8分</td><td>5〜20回</td></tr>
+        <tr><td>ルックアップ連携</td><td>マスターデータの自動参照</td><td>2〜5分</td><td>10〜30回</td></tr>
+        <tr><td>データ連携</td><td>他システムとの自動同期</td><td>10〜30分</td><td>2〜10回</td></tr>
+        <tr><td>メール自動送信</td><td>通知の自動配信</td><td>3〜5分</td><td>5〜20回</td></tr>
+        <tr><td>入力制御</td><td>入力ミスの防止</td><td>2〜5分</td><td>10〜30回</td></tr>
+        <tr><td>カレンダー</td><td>スケジュール管理</td><td>3〜10分</td><td>3〜10回</td></tr>
+      </tbody></table>
+    </div></div>
+  </div>
+  <div class="toast" id="copyToast" role="status" aria-live="polite">クリップボードにコピーしました</div>
+  <script src="app.js" defer></script>
+</body>
+</html>

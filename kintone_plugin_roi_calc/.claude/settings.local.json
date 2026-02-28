@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.eneos-power.co.jp)",
+      "WebFetch(domain:denki.docomo.ne.jp)",
+      "WebFetch(domain:service.mitsuurokogas.jp)",
+      "WebFetch(domain:www.salaenergy.co.jp)",
+      "Bash(python:*)",
+      "WebFetch(domain:www.cdedirect.co.jp)",
+      "WebFetch(domain:www.egmkt.co.jp)",
+      "Bash(node:*)",
+      "WebSearch",
+      "WebFetch(domain:cdnjs.com)",
+      "Bash(curl:*)",
+      "Bash(mv:*)",
+      "Bash(grep:*)",
+      "WebFetch(domain:x.com)"
+    ]
+  }
+}
